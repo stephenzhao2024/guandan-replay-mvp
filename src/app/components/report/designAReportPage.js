@@ -53,6 +53,11 @@ function buildExportPanel(exportSummary) {
         <article><span>结构命中</span><strong>${exportSummary.pipeline?.structured_hits ?? 0}</strong></article>
         <article><span>识别帧数</span><strong>${exportSummary.pipeline?.recognized_frames ?? 0}</strong></article>
         <article><span>区域模式</span><strong>${exportSummary.pipeline?.region_mode || "unknown"}</strong></article>
+        <article><span>平均动作分</span><strong>${exportSummary.pipeline?.avg_decision_quality ?? 0}</strong></article>
+        <article><span>协同均分</span><strong>${exportSummary.pipeline?.avg_team_control ?? 0}</strong></article>
+        <article><span>资源均分</span><strong>${exportSummary.pipeline?.avg_resource_finish ?? 0}</strong></article>
+        <article><span>残局均分</span><strong>${exportSummary.pipeline?.avg_endgame_safety ?? 0}</strong></article>
+        <article><span>节奏均分</span><strong>${exportSummary.pipeline?.avg_tempo_window ?? 0}</strong></article>
       </div>
       <p class="pipeline-log-path">适合发给后端、算法或产品，保留任务摘要、运行模式和关键失误节点。</p>
       <div class="hero-actions compact-actions">

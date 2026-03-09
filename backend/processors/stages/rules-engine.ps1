@@ -610,6 +610,59 @@ function Get-ScoreBand($score) {
   return 'poor'
 }
 
+function Clamp-Score($value) {
+  return [Math]::Max([Math]::Min([int]$value, 95), 15)
+}
+
+function Get-SubScores($ruleId, $controlSignal, $handSignal, $tempoSignal, $resourceCostLevel, $lostBenefitSeverity) {
+  $teamControl = 70
+  $resourceFinish = 70
+  $endgameSafety = 70
+  $tempoWindow = 70
+
+  switch ($controlSignal) {
+    'control_rising' { $teamControl -= 26; $tempoWindow -= 8 }
+    'control_falling' { $teamControl -= 10; $resourceFinish -= 8 }
+    'control_under_pressure' { $teamControl -= 12; $endgameSafety -= 10 }
+  }
+
+  switch ($handSignal) {
+    'high_card_retention' { $resourceFinish -= 12; $endgameSafety -= 8 }
+    'dense_hand_pressure' { $resourceFinish -= 6 }
+    'thin_hand_pressure' { $endgameSafety -= 4 }
+  }
+
+  switch ($tempoSignal) {
+    'tempo_pressuring' { $tempoWindow -= 16 }
+    'tempo_stalling' { $tempoWindow -= 20; $resourceFinish -= 6 }
+    'tempo_flat' { $tempoWindow -= 12; $endgameSafety -= 6 }
+    'tempo_accelerating' { $tempoWindow -= 10; $teamControl -= 6 }
+  }
+
+  switch ($resourceCostLevel) {
+    'high' { $resourceFinish -= 18 }
+    'medium' { $resourceFinish -= 8 }
+  }
+
+  switch ($lostBenefitSeverity) {
+    'high' { $teamControl -= 4; $resourceFinish -= 8; $endgameSafety -= 8; $tempoWindow -= 4 }
+    'medium' { $teamControl -= 2; $resourceFinish -= 4; $endgameSafety -= 4; $tempoWindow -= 2 }
+  }
+
+  switch ($ruleId) {
+    'teammate-priority' { $teamControl -= 12 }
+    'bomb-management' { $resourceFinish -= 12 }
+    'endgame-timing' { $endgameSafety -= 12 }
+  }
+
+  return @{
+    team_control_score = Clamp-Score $teamControl
+    resource_finish_score = Clamp-Score $resourceFinish
+    endgame_safety_score = Clamp-Score $endgameSafety
+    tempo_window_score = Clamp-Score $tempoWindow
+  }
+}
+
 function New-CandidateError($matchingError, $rule, $timelinePoint, $heuristic, $index) {
   $timestampSec = if ($timelinePoint -and $null -ne $timelinePoint.timestamp_sec) { [int]$timelinePoint.timestamp_sec } else { [int]$matchingError.timestamp_sec }
   $baseConfidence = Get-RuleBaseConfidence $rule.rule_id
@@ -631,6 +684,7 @@ function New-CandidateError($matchingError, $rule, $timelinePoint, $heuristic, $
   $opportunityCostLevel = Get-OpportunityCostLevel $rule.rule_id $exchangeWorthiness $lostBenefitSeverity
   $decisionQualityScore = Get-DecisionQualityScore $exchangeWorthiness $resourceCostLevel $lostBenefitSeverity $heuristic.structure_match
   $scoreBand = Get-ScoreBand $decisionQualityScore
+  $subScores = Get-SubScores $rule.rule_id $controlSignal $handSignal $tempoSignal $resourceCostLevel $lostBenefitSeverity
 
   return @{
     candidate_id = 'candidate_' + $matchingError.error_id.Split('_')[-1]
@@ -680,6 +734,10 @@ function New-CandidateError($matchingError, $rule, $timelinePoint, $heuristic, $
     benefit_model_summary = Build-BenefitModelSummary $benefitDomainLabel $turnExchangeVerdict $lostBenefitSummary
     decision_quality_score = $decisionQualityScore
     score_band = $scoreBand
+    team_control_score = $subScores.team_control_score
+    resource_finish_score = $subScores.resource_finish_score
+    endgame_safety_score = $subScores.endgame_safety_score
+    tempo_window_score = $subScores.tempo_window_score
     ocr_signal_score = $heuristic.ocr_signal_score
     heuristic_match = $heuristic.matched
     heuristic_score = $heuristic.heuristic_score

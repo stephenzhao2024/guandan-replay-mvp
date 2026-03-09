@@ -408,6 +408,18 @@ function Build-ExportSummaryPayload($taskId, $task) {
   $avgDecisionQuality = if ($candidates.Count -gt 0) {
     [Math]::Round((($candidates | ForEach-Object { [double]($_.decision_quality_score) } | Measure-Object -Average).Average), 0)
   } else { 0 }
+  $avgTeamControl = if ($candidates.Count -gt 0) {
+    [Math]::Round((($candidates | ForEach-Object { [double]($_.team_control_score) } | Measure-Object -Average).Average), 0)
+  } else { 0 }
+  $avgResourceFinish = if ($candidates.Count -gt 0) {
+    [Math]::Round((($candidates | ForEach-Object { [double]($_.resource_finish_score) } | Measure-Object -Average).Average), 0)
+  } else { 0 }
+  $avgEndgameSafety = if ($candidates.Count -gt 0) {
+    [Math]::Round((($candidates | ForEach-Object { [double]($_.endgame_safety_score) } | Measure-Object -Average).Average), 0)
+  } else { 0 }
+  $avgTempoWindow = if ($candidates.Count -gt 0) {
+    [Math]::Round((($candidates | ForEach-Object { [double]($_.tempo_window_score) } | Measure-Object -Average).Average), 0)
+  } else { 0 }
 
   return @{
     task_id = $taskId
@@ -434,6 +446,10 @@ function Build-ExportSummaryPayload($taskId, $task) {
       avg_confidence = $avgConfidence
       max_ocr_signal = $maxSignal
       avg_decision_quality = $avgDecisionQuality
+      avg_team_control = $avgTeamControl
+      avg_resource_finish = $avgResourceFinish
+      avg_endgame_safety = $avgEndgameSafety
+      avg_tempo_window = $avgTempoWindow
     }
     key_moments = @(
       $result.key_errors | ForEach-Object {
@@ -469,6 +485,10 @@ function Build-ExportSummaryPayload($taskId, $task) {
           benefit_model_summary = if ($candidate) { $candidate.benefit_model_summary } else { $_.benefit_model_summary }
           decision_quality_score = if ($candidate) { $candidate.decision_quality_score } else { $_.decision_quality_score }
           score_band = if ($candidate) { $candidate.score_band } else { $_.score_band }
+          team_control_score = if ($candidate) { $candidate.team_control_score } else { $_.team_control_score }
+          resource_finish_score = if ($candidate) { $candidate.resource_finish_score } else { $_.resource_finish_score }
+          endgame_safety_score = if ($candidate) { $candidate.endgame_safety_score } else { $_.endgame_safety_score }
+          tempo_window_score = if ($candidate) { $candidate.tempo_window_score } else { $_.tempo_window_score }
           control_signal = if ($candidate) { $candidate.control_signal } else { $_.control_signal }
           hand_pressure_signal = if ($candidate) { $candidate.hand_pressure_signal } else { $_.hand_pressure_signal }
           tempo_signal = if ($candidate) { $candidate.tempo_signal } else { $_.tempo_signal }

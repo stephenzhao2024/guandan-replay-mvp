@@ -98,6 +98,10 @@ function mergeResultWithAnalysis(result, analysis) {
         benefit_model_summary: candidate.benefit_model_summary || "",
         decision_quality_score: candidate.decision_quality_score ?? null,
         score_band: candidate.score_band || "",
+        team_control_score: candidate.team_control_score ?? null,
+        resource_finish_score: candidate.resource_finish_score ?? null,
+        endgame_safety_score: candidate.endgame_safety_score ?? null,
+        tempo_window_score: candidate.tempo_window_score ?? null,
       };
     }),
   };

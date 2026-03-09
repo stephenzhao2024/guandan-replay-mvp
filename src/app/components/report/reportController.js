@@ -252,6 +252,12 @@ export function createReportController(report) {
             <p>动作质量分: ${typeof error.decision_quality_score === "number" ? error.decision_quality_score : "unknown"} · 分段: ${error.score_band || "unknown"}</p>
           </article>
         ` : ""}
+        ${(typeof error.team_control_score === "number" || typeof error.resource_finish_score === "number" || typeof error.endgame_safety_score === "number" || typeof error.tempo_window_score === "number") ? `
+          <article>
+            <span>分项评分</span>
+            <p>协同 ${error.team_control_score ?? "unknown"} · 资源 ${error.resource_finish_score ?? "unknown"} · 残局 ${error.endgame_safety_score ?? "unknown"} · 节奏 ${error.tempo_window_score ?? "unknown"}</p>
+          </article>
+        ` : ""}
         ${error.source_token_line ? `
           <article>
             <span>标准化牌面 Token</span>
