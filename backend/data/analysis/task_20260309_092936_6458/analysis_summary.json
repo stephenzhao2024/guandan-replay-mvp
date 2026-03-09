@@ -1,0 +1,36 @@
+﻿{
+    "schema_version":  "v1",
+    "video_meta":  {
+                       "file_name":  "demo_toggle_test_v22.mp4",
+                       "duration_sec":  72,
+                       "size":  3853396,
+                       "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260309_092936_6458_demo_toggle_test_v22.mp4"
+                   },
+    "task_id":  "task_20260309_092936_6458",
+    "pipeline":  {
+                     "rules_catalog":  "rules.catalog.json",
+                     "stage_files":  [
+                                         "01_frame_segments.json",
+                                         "02_turn_timeline.json",
+                                         "03_candidate_errors.json",
+                                         "04_report_input.json"
+                                     ],
+                     "processors":  [
+                                        "extract-frames",
+                                        "ocr-reader",
+                                        "rules-engine",
+                                        "report-builder"
+                                    ],
+                     "extract_mode":  "real",
+                     "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260309_092936_6458.log",
+                     "generated_at":  "2026-03-09T09:30:17",
+                     "ocr_mode":  "real",
+                     "status":  "completed",
+                     "stage":  "completed",
+                     "notes":  [
+                                   "当前已具备真实抽帧入口，未安装 ffmpeg 时会自动回退模板模式",
+                                   "当前已具备真实 OCR 入口，未安装 tesseract 时会自动回退模板模式",
+                                   "规则引擎已开始按 OCR 片段特征做第一版非模板化匹配"
+                               ]
+                 }
+}

@@ -1,0 +1,32 @@
+﻿{
+    "schema_version":  "v1",
+    "video_meta":  {
+                       "file_name":  "task_20260308_170648_8556_task_20260308_165923_8352_微信视频2026-03-08_152935_629.mp4",
+                       "duration_sec":  72,
+                       "size":  22855187,
+                       "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_170932_1955_task_20260308_170648_8556_task_20260308_165923_8352_微信视频2026-03-08_152935_629.mp4"
+                   },
+    "task_id":  "task_20260308_170932_1955",
+    "pipeline":  {
+                     "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260308_170932_1955.log",
+                     "generated_at":  "2026-03-08T17:10:03",
+                     "stage":  "completed",
+                     "notes":  [
+                                   "当前仍是模板化分析流水线",
+                                   "后续可逐步替换为抽帧、OCR、牌谱重建、规则引擎"
+                               ],
+                     "stage_files":  [
+                                         "01_frame_segments.json",
+                                         "02_turn_timeline.json",
+                                         "03_candidate_errors.json",
+                                         "04_report_input.json"
+                                     ],
+                     "status":  "completed",
+                     "processors":  [
+                                        "extract-frames",
+                                        "ocr-reader",
+                                        "rules-engine",
+                                        "report-builder"
+                                    ]
+                 }
+}

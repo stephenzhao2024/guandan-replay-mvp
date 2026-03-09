@@ -1,0 +1,17 @@
+﻿{
+    "file_name":  "微信视频2026-03-08_152935_629.mp4",
+    "updated_at":  "2026-03-08T18:07:12",
+    "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260308_180644_4740.log",
+    "created_at":  "2026-03-08T18:06:44",
+    "progress_stage":  "completed",
+    "size":  22855187,
+    "analysis_artifact_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\analysis\\task_20260308_180644_4740\\analysis_summary.json",
+    "message":  "分析完成",
+    "progress_percent":  100,
+    "duration_sec":  72,
+    "task_id":  "task_20260308_180644_4740",
+    "status":  "completed",
+    "result_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\results\\task_20260308_180644_4740.json",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_180644_4740_微信视频2026-03-08_152935_629.mp4",
+    "analysis_schema_version":  "v1"
+}

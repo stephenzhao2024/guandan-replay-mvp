@@ -1,0 +1,45 @@
+﻿{
+    "mode":  "template",
+    "schema_version":  "v1",
+    "next_upgrade_hint":  "后续可替换为真实 OCR、座位识别和出牌区域解析",
+    "processor":  "ocr-reader",
+    "ocr_summary":  {
+                        "confidence":  0.61,
+                        "recognized_regions":  [
+                                                   "顶部轮次区",
+                                                   "中部出牌区",
+                                                   "底部手牌区"
+                                               ]
+                    },
+    "turn_timeline":  [
+                          {
+                              "phase":  "midgame",
+                              "turn_id":  "turn_001",
+                              "timestamp_sec":  134,
+                              "tag":  "teammate_priority",
+                              "seat":  "你方下家"
+                          },
+                          {
+                              "phase":  "midgame",
+                              "turn_id":  "turn_002",
+                              "timestamp_sec":  188,
+                              "tag":  "bomb_management",
+                              "seat":  "你方上手"
+                          },
+                          {
+                              "phase":  "endgame",
+                              "turn_id":  "turn_003",
+                              "timestamp_sec":  221,
+                              "tag":  "endgame_timing",
+                              "seat":  "残局轮次"
+                          }
+                      ],
+    "generated_at":  "2026-03-08T17:17:10",
+    "task_id":  "task_20260308_171649_8584",
+    "stage":  "identifying_turns",
+    "source_segments":  [
+                            "segment_01",
+                            "segment_02",
+                            "segment_03"
+                        ]
+}

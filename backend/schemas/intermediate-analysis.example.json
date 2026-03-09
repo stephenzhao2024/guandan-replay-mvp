@@ -1,0 +1,107 @@
+﻿{
+  "$schema_version": "v1",
+  "task_id": "task_example_001",
+  "video_meta": {
+    "file_name": "example.mp4",
+    "duration_sec": 252,
+    "size": 10485760,
+    "uploaded_file_path": "backend/data/uploads/task_example_001_example.mp4"
+  },
+  "pipeline": {
+    "stage": "detecting_errors",
+    "status": "processing",
+    "generated_at": "2026-03-08T15:00:00",
+    "processors": [
+      "extract-frames",
+      "ocr-reader",
+      "rules-engine",
+      "report-builder"
+    ],
+    "extract_mode": "template",
+    "log_path": "backend/data/logs/task_example_001.log",
+    "notes": [
+      "当前已具备真实抽帧入口，未安装 ffmpeg 时会自动回退模板模式",
+      "后续可替换为抽帧、OCR、牌谱重建、规则引擎"
+    ]
+  },
+  "artifacts": {
+    "frame_segments": [
+      {
+        "segment_id": "segment_01",
+        "start_sec": 118,
+        "end_sec": 142,
+        "label": "中盘牌权争夺"
+      },
+      {
+        "segment_id": "segment_02",
+        "start_sec": 176,
+        "end_sec": 194,
+        "label": "炸弹资源使用"
+      },
+      {
+        "segment_id": "segment_03",
+        "start_sec": 214,
+        "end_sec": 228,
+        "label": "残局收尾判断"
+      }
+    ],
+    "extracted_frames": [],
+    "turn_timeline": [
+      {
+        "turn_id": "turn_001",
+        "timestamp_sec": 134,
+        "seat": "你方下家",
+        "phase": "midgame",
+        "tag": "teammate_priority"
+      },
+      {
+        "turn_id": "turn_002",
+        "timestamp_sec": 188,
+        "seat": "你方上手",
+        "phase": "midgame",
+        "tag": "bomb_management"
+      },
+      {
+        "turn_id": "turn_003",
+        "timestamp_sec": 221,
+        "seat": "残局轮次",
+        "phase": "endgame",
+        "tag": "endgame_timing"
+      }
+    ],
+    "candidate_errors": [
+      {
+        "candidate_id": "candidate_001",
+        "timestamp_sec": 134,
+        "error_type": "teammate_priority",
+        "severity": "high",
+        "confidence": 0.76,
+        "reason": "队友牌权延续被主动打断"
+      },
+      {
+        "candidate_id": "candidate_002",
+        "timestamp_sec": 188,
+        "error_type": "bomb_management",
+        "severity": "critical",
+        "confidence": 0.84,
+        "reason": "高价值炸弹资源被拆散"
+      },
+      {
+        "candidate_id": "candidate_003",
+        "timestamp_sec": 221,
+        "error_type": "endgame_timing",
+        "severity": "high",
+        "confidence": 0.79,
+        "reason": "残局兜底单牌提前交出"
+      }
+    ]
+  },
+  "report_input": {
+    "summary_hint": "三次关键轮次都把队友牌权、炸弹资源和残局收尾顺序处理反了。",
+    "selected_error_ids": [
+      "candidate_001",
+      "candidate_002",
+      "candidate_003"
+    ]
+  }
+}

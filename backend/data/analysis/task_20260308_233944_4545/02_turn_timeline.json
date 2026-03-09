@@ -1,0 +1,512 @@
+﻿{
+    "stage":  "identifying_turns",
+    "engine":  "tesseract",
+    "schema_version":  "v1",
+    "fallback_reason":  "",
+    "source_segments":  [
+                            "frame_01",
+                            "frame_02",
+                            "frame_03"
+                        ],
+    "processor":  "ocr-reader",
+    "task_id":  "task_20260308_233944_4545",
+    "generated_at":  "2026-03-08T23:40:02",
+    "mode":  "real",
+    "ocr_summary":  {
+                        "confidence":  0.74,
+                        "text_hits":  [
+                                          {
+                                              "frame_id":  "frame_01",
+                                              "snippet":  "ho = ® 4 Ae Qe 8e \\7¢ 6e 5v 4v Qe wh §, 34 Qs 9¢...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_233944_4545\\frame_01.jpg",
+                                              "text":  "ho = ® 4 Ae Qe 8e \\7¢ 6e 5v 4v Qe wh §, 34 Qs 9¢ 84 74 Gs 5e 4e K Peic aa ae aaaaa ¢",
+                                              "offset_sec":  2
+                                          },
+                                          {
+                                              "frame_id":  "frame_02",
+                                              "snippet":  "Gl asex ont — 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 4...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_233944_4545\\frame_02.jpg",
+                                              "text":  "Gl asex ont — 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 4 34 | Qs 9¢ 7s 5a 4a Kk ma sic aeaeaaad",
+                                              "offset_sec":  14
+                                          },
+                                          {
+                                              "frame_id":  "frame_03",
+                                              "snippet":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_233944_4545\\frame_03.jpg",
+                                              "text":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7a 5v 4v 20 [eee 84 6s 3g. 34 ! Qs 9¢ 7# 5e de Kk mad aeaeaaa",
+                                              "offset_sec":  38
+                                          }
+                                      ],
+                        "observations":  [
+                                             "real OCR executed on 3 frames",
+                                             "stable text detected on 3 frames",
+                                             "normalized card tokens are now available for rule matching"
+                                         ],
+                        "recognized_regions":  [
+                                                   "top_round",
+                                                   "center_play",
+                                                   "bottom_hand"
+                                               ],
+                        "recognized_frames":  3,
+                        "normalized_hits":  [
+                                                {
+                                                    "frame_id":  "frame_01",
+                                                    "tokens":  [
+                                                                   "4",
+                                                                   "A",
+                                                                   "Q",
+                                                                   "8",
+                                                                   "7",
+                                                                   "6",
+                                                                   "5",
+                                                                   "4",
+                                                                   "Q",
+                                                                   "3",
+                                                                   "4",
+                                                                   "Q",
+                                                                   "9",
+                                                                   "8",
+                                                                   "4",
+                                                                   "7",
+                                                                   "4",
+                                                                   "5",
+                                                                   "4",
+                                                                   "K",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A"
+                                                               ],
+                                                    "token_summary":  {
+                                                                          "unique_token_count":  10,
+                                                                          "token_count":  28,
+                                                                          "token_line":  "4 A Q 8 7 6 5 4 Q 3 4 Q 9 8 4 7 4 5 4 K A A A A A A A A",
+                                                                          "mid_card_count":  6,
+                                                                          "high_card_count":  13,
+                                                                          "top_tokens":  [
+                                                                                             {
+                                                                                                 "count":  9,
+                                                                                                 "token":  "A"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  6,
+                                                                                                 "token":  "4"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  3,
+                                                                                                 "token":  "Q"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "5"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "7"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "8"
+                                                                                             }
+                                                                                         ],
+                                                                          "low_card_count":  9
+                                                                      },
+                                                    "offset_sec":  2
+                                                },
+                                                {
+                                                    "frame_id":  "frame_02",
+                                                    "tokens":  [
+                                                                   "A",
+                                                                   "8",
+                                                                   "A",
+                                                                   "Q",
+                                                                   "9",
+                                                                   "7",
+                                                                   "A",
+                                                                   "5",
+                                                                   "Q",
+                                                                   "J",
+                                                                   "8",
+                                                                   "4",
+                                                                   "6",
+                                                                   "4",
+                                                                   "4",
+                                                                   "3",
+                                                                   "4",
+                                                                   "Q",
+                                                                   "9",
+                                                                   "7",
+                                                                   "5",
+                                                                   "A",
+                                                                   "4",
+                                                                   "A",
+                                                                   "K",
+                                                                   "K",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A"
+                                                               ],
+                                                    "token_summary":  {
+                                                                          "unique_token_count":  11,
+                                                                          "token_count":  32,
+                                                                          "token_line":  "A 8 A Q 9 7 A 5 Q J 8 4 6 4 4 3 4 Q 9 7 5 A 4 A K K A A A A A A",
+                                                                          "mid_card_count":  7,
+                                                                          "high_card_count":  17,
+                                                                          "top_tokens":  [
+                                                                                             {
+                                                                                                 "count":  11,
+                                                                                                 "token":  "A"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  5,
+                                                                                                 "token":  "4"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  3,
+                                                                                                 "token":  "Q"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "5"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "7"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  2,
+                                                                                                 "token":  "8"
+                                                                                             }
+                                                                                         ],
+                                                                          "low_card_count":  8
+                                                                      },
+                                                    "offset_sec":  14
+                                                },
+                                                {
+                                                    "frame_id":  "frame_03",
+                                                    "tokens":  [
+                                                                   "A",
+                                                                   "A",
+                                                                   "3",
+                                                                   "4",
+                                                                   "5",
+                                                                   "6",
+                                                                   "3",
+                                                                   "8",
+                                                                   "4",
+                                                                   "6",
+                                                                   "Q",
+                                                                   "4",
+                                                                   "Q",
+                                                                   "Q",
+                                                                   "7",
+                                                                   "A",
+                                                                   "5",
+                                                                   "4",
+                                                                   "2",
+                                                                   "8",
+                                                                   "4",
+                                                                   "6",
+                                                                   "3",
+                                                                   "3",
+                                                                   "4",
+                                                                   "Q",
+                                                                   "9",
+                                                                   "7",
+                                                                   "5",
+                                                                   "K",
+                                                                   "K",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A",
+                                                                   "A"
+                                                               ],
+                                                    "token_summary":  {
+                                                                          "unique_token_count":  11,
+                                                                          "token_count":  37,
+                                                                          "token_line":  "A A 3 4 5 6 3 8 4 6 Q 4 Q Q 7 A 5 4 2 8 4 6 3 3 4 Q 9 7 5 K K A A A A A A",
+                                                                          "mid_card_count":  8,
+                                                                          "high_card_count":  15,
+                                                                          "top_tokens":  [
+                                                                                             {
+                                                                                                 "count":  9,
+                                                                                                 "token":  "A"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  6,
+                                                                                                 "token":  "4"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  4,
+                                                                                                 "token":  "3"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  4,
+                                                                                                 "token":  "Q"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  3,
+                                                                                                 "token":  "5"
+                                                                                             },
+                                                                                             {
+                                                                                                 "count":  3,
+                                                                                                 "token":  "6"
+                                                                                             }
+                                                                                         ],
+                                                                          "low_card_count":  14
+                                                                      },
+                                                    "offset_sec":  38
+                                                }
+                                            ]
+                    },
+    "turn_timeline":  [
+                          {
+                              "token_summary":  {
+                                                    "unique_token_count":  10,
+                                                    "token_count":  28,
+                                                    "token_line":  "4 A Q 8 7 6 5 4 Q 3 4 Q 9 8 4 7 4 5 4 K A A A A A A A A",
+                                                    "mid_card_count":  6,
+                                                    "high_card_count":  13,
+                                                    "top_tokens":  [
+                                                                       {
+                                                                           "count":  9,
+                                                                           "token":  "A"
+                                                                       },
+                                                                       {
+                                                                           "count":  6,
+                                                                           "token":  "4"
+                                                                       },
+                                                                       {
+                                                                           "count":  3,
+                                                                           "token":  "Q"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "5"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "7"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "8"
+                                                                       }
+                                                                   ],
+                                                    "low_card_count":  9
+                                                },
+                              "turn_id":  "turn_01",
+                              "frame_id":  "frame_01",
+                              "timestamp_sec":  2,
+                              "phase":  "opening",
+                              "tag":  "ocr_observation",
+                              "normalized_tokens":  [
+                                                        "4",
+                                                        "A",
+                                                        "Q",
+                                                        "8",
+                                                        "7",
+                                                        "6",
+                                                        "5",
+                                                        "4",
+                                                        "Q",
+                                                        "3",
+                                                        "4",
+                                                        "Q",
+                                                        "9",
+                                                        "8",
+                                                        "4",
+                                                        "7",
+                                                        "4",
+                                                        "5",
+                                                        "4",
+                                                        "K",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A"
+                                                    ],
+                              "seat":  "unknown",
+                              "ocr_text":  "ho = ® 4 Ae Qe 8e \\7¢ 6e 5v 4v Qe wh §, 34 Qs 9¢ 84 74 Gs 5e 4e K Peic aa ae aaaaa ¢"
+                          },
+                          {
+                              "token_summary":  {
+                                                    "unique_token_count":  11,
+                                                    "token_count":  32,
+                                                    "token_line":  "A 8 A Q 9 7 A 5 Q J 8 4 6 4 4 3 4 Q 9 7 5 A 4 A K K A A A A A A",
+                                                    "mid_card_count":  7,
+                                                    "high_card_count":  17,
+                                                    "top_tokens":  [
+                                                                       {
+                                                                           "count":  11,
+                                                                           "token":  "A"
+                                                                       },
+                                                                       {
+                                                                           "count":  5,
+                                                                           "token":  "4"
+                                                                       },
+                                                                       {
+                                                                           "count":  3,
+                                                                           "token":  "Q"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "5"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "7"
+                                                                       },
+                                                                       {
+                                                                           "count":  2,
+                                                                           "token":  "8"
+                                                                       }
+                                                                   ],
+                                                    "low_card_count":  8
+                                                },
+                              "turn_id":  "turn_02",
+                              "frame_id":  "frame_02",
+                              "timestamp_sec":  14,
+                              "phase":  "midgame",
+                              "tag":  "ocr_observation",
+                              "normalized_tokens":  [
+                                                        "A",
+                                                        "8",
+                                                        "A",
+                                                        "Q",
+                                                        "9",
+                                                        "7",
+                                                        "A",
+                                                        "5",
+                                                        "Q",
+                                                        "J",
+                                                        "8",
+                                                        "4",
+                                                        "6",
+                                                        "4",
+                                                        "4",
+                                                        "3",
+                                                        "4",
+                                                        "Q",
+                                                        "9",
+                                                        "7",
+                                                        "5",
+                                                        "A",
+                                                        "4",
+                                                        "A",
+                                                        "K",
+                                                        "K",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A"
+                                                    ],
+                              "seat":  "unknown",
+                              "ocr_text":  "Gl asex ont — 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 4 34 | Qs 9¢ 7s 5a 4a Kk ma sic aeaeaaad"
+                          },
+                          {
+                              "token_summary":  {
+                                                    "unique_token_count":  11,
+                                                    "token_count":  37,
+                                                    "token_line":  "A A 3 4 5 6 3 8 4 6 Q 4 Q Q 7 A 5 4 2 8 4 6 3 3 4 Q 9 7 5 K K A A A A A A",
+                                                    "mid_card_count":  8,
+                                                    "high_card_count":  15,
+                                                    "top_tokens":  [
+                                                                       {
+                                                                           "count":  9,
+                                                                           "token":  "A"
+                                                                       },
+                                                                       {
+                                                                           "count":  6,
+                                                                           "token":  "4"
+                                                                       },
+                                                                       {
+                                                                           "count":  4,
+                                                                           "token":  "3"
+                                                                       },
+                                                                       {
+                                                                           "count":  4,
+                                                                           "token":  "Q"
+                                                                       },
+                                                                       {
+                                                                           "count":  3,
+                                                                           "token":  "5"
+                                                                       },
+                                                                       {
+                                                                           "count":  3,
+                                                                           "token":  "6"
+                                                                       }
+                                                                   ],
+                                                    "low_card_count":  14
+                                                },
+                              "turn_id":  "turn_03",
+                              "frame_id":  "frame_03",
+                              "timestamp_sec":  38,
+                              "phase":  "midgame",
+                              "tag":  "ocr_observation",
+                              "normalized_tokens":  [
+                                                        "A",
+                                                        "A",
+                                                        "3",
+                                                        "4",
+                                                        "5",
+                                                        "6",
+                                                        "3",
+                                                        "8",
+                                                        "4",
+                                                        "6",
+                                                        "Q",
+                                                        "4",
+                                                        "Q",
+                                                        "Q",
+                                                        "7",
+                                                        "A",
+                                                        "5",
+                                                        "4",
+                                                        "2",
+                                                        "8",
+                                                        "4",
+                                                        "6",
+                                                        "3",
+                                                        "3",
+                                                        "4",
+                                                        "Q",
+                                                        "9",
+                                                        "7",
+                                                        "5",
+                                                        "K",
+                                                        "K",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A",
+                                                        "A"
+                                                    ],
+                              "seat":  "unknown",
+                              "ocr_text":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7a 5v 4v 20 [eee 84 6s 3g. 34 ! Qs 9¢ 7# 5e de Kk mad aeaeaaa"
+                          }
+                      ],
+    "source_frames":  [
+                          "frame_01",
+                          "frame_02",
+                          "frame_03"
+                      ],
+    "next_upgrade_hint":  "next step: crop regions, tune language packs, detect round and seat",
+    "tesseract_available":  true
+}

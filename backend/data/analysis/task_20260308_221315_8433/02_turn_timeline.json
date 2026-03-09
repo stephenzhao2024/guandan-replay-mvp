@@ -1,0 +1,87 @@
+﻿{
+    "stage":  "identifying_turns",
+    "engine":  "tesseract",
+    "schema_version":  "v1",
+    "fallback_reason":  "",
+    "source_segments":  [
+                            "frame_01",
+                            "frame_02",
+                            "frame_03"
+                        ],
+    "processor":  "ocr-reader",
+    "task_id":  "task_20260308_221315_8433",
+    "generated_at":  "2026-03-08T22:13:44",
+    "mode":  "real",
+    "ocr_summary":  {
+                        "text_hits":  [
+                                          {
+                                              "frame_id":  "frame_01",
+                                              "snippet":  "ho = 庐 4 Ae Qe 8e \\7垄 6e 5v 4v Qe wh 搂, 34 Qs 9垄...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_221315_8433\\frame_01.jpg",
+                                              "text":  "ho = 庐 4 Ae Qe 8e \\7垄 6e 5v 4v Qe wh 搂, 34 Qs 9垄 84 74 Gs 5e 4e K Peic aa ae aaaaa 垄",
+                                              "offset_sec":  2
+                                          },
+                                          {
+                                              "frame_id":  "frame_02",
+                                              "snippet":  "Gl asex ont 鈥? 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 ...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_221315_8433\\frame_02.jpg",
+                                              "text":  "Gl asex ont 鈥? 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 4 34 | Qs 9垄 7s 5a 4a Kk ma sic aeaeaaad",
+                                              "offset_sec":  14
+                                          },
+                                          {
+                                              "frame_id":  "frame_03",
+                                              "snippet":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7...",
+                                              "file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\frames\\task_20260308_221315_8433\\frame_03.jpg",
+                                              "text":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7a 5v 4v 20 [eee 84 6s 3g. 34 ! Qs 9垄 7# 5e de Kk mad aeaeaaa",
+                                              "offset_sec":  38
+                                          }
+                                      ],
+                        "observations":  [
+                                             "real OCR executed on 3 frames",
+                                             "stable text detected on 3 frames"
+                                         ],
+                        "recognized_frames":  3,
+                        "confidence":  0.74,
+                        "recognized_regions":  [
+                                                   "top_round",
+                                                   "center_play",
+                                                   "bottom_hand"
+                                               ]
+                    },
+    "turn_timeline":  [
+                          {
+                              "timestamp_sec":  2,
+                              "phase":  "opening",
+                              "tag":  "ocr_observation",
+                              "frame_id":  "frame_01",
+                              "turn_id":  "turn_01",
+                              "seat":  "unknown",
+                              "ocr_text":  "ho = 庐 4 Ae Qe 8e \\7垄 6e 5v 4v Qe wh 搂, 34 Qs 9垄 84 74 Gs 5e 4e K Peic aa ae aaaaa 垄"
+                          },
+                          {
+                              "timestamp_sec":  14,
+                              "phase":  "midgame",
+                              "tag":  "ocr_observation",
+                              "frame_id":  "frame_02",
+                              "turn_id":  "turn_02",
+                              "seat":  "unknown",
+                              "ocr_text":  "Gl asex ont 鈥? 8e Ge A ! Qe 9v 7a 5y Qe J 84 64 4 34 | Qs 9垄 7s 5a 4a Kk ma sic aeaeaaad"
+                          },
+                          {
+                              "timestamp_sec":  38,
+                              "phase":  "midgame",
+                              "tag":  "ocr_observation",
+                              "frame_id":  "frame_03",
+                              "turn_id":  "turn_03",
+                              "seat":  "unknown",
+                              "ocr_text":  "\u003c Faeea $+ Oo 3456 - 3 84 6 Qe : Be Ge 4 Qe Qv 7a 5v 4v 20 [eee 84 6s 3g. 34 ! Qs 9垄 7# 5e de Kk mad aeaeaaa"
+                          }
+                      ],
+    "source_frames":  [
+                          "frame_01",
+                          "frame_02",
+                          "frame_03"
+                      ],
+    "next_upgrade_hint":  "next step: crop regions, tune language packs, detect round and seat",
+    "tesseract_available":  true
+}

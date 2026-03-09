@@ -1,0 +1,60 @@
+﻿{
+    "mode":  "config",
+    "schema_version":  "v1",
+    "next_upgrade_hint":  "后续可替换为真实规则引擎、牌谱重建和失误分类",
+    "processor":  "rules-engine",
+    "candidate_errors":  [
+                             {
+                                 "confidence":  0.76,
+                                 "candidate_id":  "candidate_001",
+                                 "timestamp_sec":  134,
+                                 "rule_id":  "teammate-priority",
+                                 "error_type":  "teammate_priority",
+                                 "reason":  "当队友已建立强压制时，应优先保留队友牌权连续性。",
+                                 "severity":  "high",
+                                 "rule_label":  "队友牌权优先"
+                             },
+                             {
+                                 "confidence":  0.84,
+                                 "candidate_id":  "candidate_002",
+                                 "timestamp_sec":  188,
+                                 "rule_id":  "bomb-management",
+                                 "error_type":  "bomb_management",
+                                 "reason":  "高价值炸弹应优先用于终局控制，而不是短回合抢权。",
+                                 "severity":  "critical",
+                                 "rule_label":  "炸弹资源管理"
+                             },
+                             {
+                                 "confidence":  0.79,
+                                 "candidate_id":  "candidate_003",
+                                 "timestamp_sec":  221,
+                                 "rule_id":  "endgame-timing",
+                                 "error_type":  "endgame_timing",
+                                 "reason":  "残局关键单牌与兜底牌应保留到最后关键轮次。",
+                                 "severity":  "high",
+                                 "rule_label":  "残局时机判断"
+                             }
+                         ],
+    "generated_at":  "2026-03-08T18:17:06",
+    "task_id":  "task_20260308_181635_7296",
+    "source_turn_ids":  [
+                            "turn_001",
+                            "turn_002",
+                            "turn_003"
+                        ],
+    "stage":  "detecting_errors",
+    "rules_summary":  {
+                          "catalog":  "rules.catalog.json",
+                          "matched_rule_ids":  [
+                                                   "teammate-priority",
+                                                   "bomb-management",
+                                                   "endgame-timing"
+                                               ],
+                          "matched_rules":  3,
+                          "enabled_rules":  [
+                                                "teammate-priority",
+                                                "bomb-management",
+                                                "endgame-timing"
+                                            ]
+                      }
+}

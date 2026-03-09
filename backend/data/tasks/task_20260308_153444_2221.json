@@ -1,0 +1,13 @@
+﻿{
+    "message":  "分析完成",
+    "updated_at":  "2026-03-08T15:34:52",
+    "size":  22855187,
+    "created_at":  "2026-03-08T15:34:44",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_153444_2221_微信视频2026-03-08_152935_629.mp4",
+    "duration_sec":  205.357234,
+    "file_name":  "微信视频2026-03-08_152935_629.mp4",
+    "progress_stage":  "completed",
+    "task_id":  "task_20260308_153444_2221",
+    "status":  "completed",
+    "progress_percent":  100
+}

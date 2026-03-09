@@ -1,0 +1,69 @@
+﻿{
+    "summary":  {
+                    "winRateImpact":  "预计损失胜率 27%",
+                    "coach_tip":  "掼蛋双人协同的核心不是你能不能接上，而是谁应该在关键轮次留在牌权里。",
+                    "total_errors":  3,
+                    "overall_comment":  "这局不是不会打，而是三次关键轮次都把队友牌权、炸弹资源和残局收尾顺序处理反了。"
+                },
+    "video":  {
+                  "cover":  "",
+                  "url":  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+                  "duration_sec":  205.357234,
+                  "source_name":  "微信视频2026-03-08_152935_629.mp4"
+              },
+    "key_errors":  [
+                       {
+                           "short_desc":  "队友已经建立强压制，你仍然用中高张顶出，导致团队节奏断裂。 OCR观察：86 Q 7 86J AQ9754Q 846434AQ9",
+                           "error_id":  "error_001",
+                           "severity":  "high",
+                           "timestamp_sec":  14,
+                           "error_type":  "teammate_priority",
+                           "tag":  "牌权协同",
+                           "detail":  {
+                                          "your_action":  "队友打完顺子后，对手只跟出单张，你选择用 Q 顶回牌权，试图自己组织下一轮进攻。",
+                                          "why_wrong":  "此时队友仍保留强控制和收尾结构，最佳方案是继续让队友压制。你提前抢回这一手，反而暴露了关键点位，让对手重新拿到判断空间。",
+                                          "better_action":  "直接过牌，保留 Q 作为兜底控制牌，让队友继续逼出对手的大牌和保护牌。",
+                                          "coach_comment":  "双人掼蛋里，让队友顺着赢两手，通常比你自己抢回一次表面牌权更值钱。 当前依据：bottom-hand density, center-play pressure, and forward table pressure change jointly indicate a continued pressure spot, making teammate-priority plausible。"
+                                      },
+                           "title":  "明显抢走队友牌权",
+                           "seat":  "你方下家",
+                           "timestamp_text":  "00:14"
+                       },
+                       {
+                           "short_desc":  "你为了抢一个短期回合把炸弹拆开，后续失去终结能力。 OCR观察：Q 876 AAQ98765AQ 3 34AQ98764",
+                           "error_id":  "error_002",
+                           "severity":  "critical",
+                           "timestamp_sec":  2,
+                           "error_type":  "bomb_management",
+                           "tag":  "炸弹资源",
+                           "detail":  {
+                                          "your_action":  "面对对手三带二，你把四张 9 拆成对子和单张，只为了当场接回出牌权。",
+                                          "why_wrong":  "炸弹是残局最稳定的强制控制资源，拆掉之后没有形成明显收益，却直接削弱了终局封顶能力。对手后续保留更大组合后，你方就没有硬控手段了。",
+                                          "better_action":  "这一轮可以先让，保留完整炸弹，等对手暴露真正的收尾牌型后再一次性断掉节奏。",
+                                          "coach_comment":  "炸弹不是证明你能接上的工具，而是你决定这局什么时候结束的按钮。 当前依据：real OCR indicates a tight cluster of high cards with low digit spread, so bomb-management is a plausible label Structured signal: bottom-hand structure shows high-card pressure, repeated ranks, and limited hand-state movement, making bomb-management plausible。"
+                                      },
+                           "title":  "拆炸时机错误",
+                           "seat":  "你方上手",
+                           "timestamp_text":  "00:02"
+                       },
+                       {
+                           "short_desc":  "你过早交出最大单牌，导致真正的收尾窗口出现时无牌可控。 OCR观察：86 Q 7 864AQ9754Q 8464434AQ9",
+                           "error_id":  "error_003",
+                           "severity":  "high",
+                           "timestamp_sec":  38,
+                           "error_type":  "endgame_timing",
+                           "tag":  "收尾判断",
+                           "detail":  {
+                                          "your_action":  "残局剩 4 张牌时，你先手打出 A，想逼掉对手可能的 K 和小王。",
+                                          "why_wrong":  "残局里最重要的是把最后一个关键单张轮次留在己方手里，而不是先展示最大单牌。A 提前打出后，你失去了最后一轮兜底能力，队友也无法安全放行。",
+                                          "better_action":  "优先打中段过渡牌，保留 A 作为最后一道保险，确保最后单张轮次仍由己方控制。",
+                                          "coach_comment":  "残局不是比谁先把大牌扔掉，而是比谁把最后一个关键轮次留在自己队里。 当前依据：real OCR indicates an endgame-like card spread with retained high cards, so endgame-timing is plausible。"
+                                      },
+                           "title":  "残局收尾时机判断失误",
+                           "seat":  "残局轮次",
+                           "timestamp_text":  "00:38"
+                       }
+                   ],
+    "task_id":  "task_20260309_003600_9005",
+    "status":  "completed"
+}

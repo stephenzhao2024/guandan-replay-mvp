@@ -1,0 +1,37 @@
+﻿{
+    "file_name":  "demo_fail.mp4",
+    "should_fail":  true,
+    "failure_logged":  true,
+    "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260308_183345_4295.log",
+    "created_at":  "2026-03-08T18:33:45",
+    "progress_stage":  "failed",
+    "progress_percent":  72,
+    "size":  22855187,
+    "analysis_artifact_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\analysis\\task_20260308_183345_4295\\analysis_summary.json",
+    "message":  "分析任务失败：模拟 OCR 识别异常，中止在轮次识别后",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_183345_4295_demo_fail.mp4",
+    "duration_sec":  72,
+    "task_id":  "task_20260308_183345_4295",
+    "status":  "failed",
+    "result_path":  "",
+    "failure_reason":  "模拟失败：轮次识别阶段触发 OCR 异常，请检查录屏清晰度或重新上传。",
+    "updated_at":  "2026-03-08T18:34:12",
+    "runtime_snapshot":  {
+                             "config":  {
+                                            "pipeline":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\pipeline.config.json",
+                                            "rulesCatalog":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\rules.catalog.json"
+                                        },
+                             "tesseract":  {
+                                               "command":  "",
+                                               "note":  "未检测到 tesseract，OCR 将自动回退模板模式",
+                                               "available":  false
+                                           },
+                             "ffmpeg":  {
+                                            "command":  "",
+                                            "note":  "未检测到 ffmpeg，抽帧将自动回退模板模式",
+                                            "available":  false
+                                        },
+                             "mode":  "real"
+                         },
+    "analysis_schema_version":  "v1"
+}

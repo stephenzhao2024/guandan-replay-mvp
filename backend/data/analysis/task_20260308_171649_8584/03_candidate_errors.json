@@ -1,0 +1,48 @@
+﻿{
+    "mode":  "template",
+    "schema_version":  "v1",
+    "next_upgrade_hint":  "后续可替换为真实规则引擎、牌谱重建和失误分类",
+    "processor":  "rules-engine",
+    "candidate_errors":  [
+                             {
+                                 "candidate_id":  "candidate_001",
+                                 "timestamp_sec":  134,
+                                 "reason":  "队友牌权延续被主动打断",
+                                 "error_type":  "teammate_priority",
+                                 "confidence":  0.76,
+                                 "severity":  "high"
+                             },
+                             {
+                                 "candidate_id":  "candidate_002",
+                                 "timestamp_sec":  188,
+                                 "reason":  "高价值炸弹资源被拆散",
+                                 "error_type":  "bomb_management",
+                                 "confidence":  0.84,
+                                 "severity":  "critical"
+                             },
+                             {
+                                 "candidate_id":  "candidate_003",
+                                 "timestamp_sec":  221,
+                                 "reason":  "残局兜底单牌提前交出",
+                                 "error_type":  "endgame_timing",
+                                 "confidence":  0.79,
+                                 "severity":  "high"
+                             }
+                         ],
+    "generated_at":  "2026-03-08T17:17:10",
+    "task_id":  "task_20260308_171649_8584",
+    "source_turn_ids":  [
+                            "turn_001",
+                            "turn_002",
+                            "turn_003"
+                        ],
+    "stage":  "detecting_errors",
+    "rules_summary":  {
+                          "matched_rules":  3,
+                          "enabled_rules":  [
+                                                "teammate-priority",
+                                                "bomb-management",
+                                                "endgame-timing"
+                                            ]
+                      }
+}

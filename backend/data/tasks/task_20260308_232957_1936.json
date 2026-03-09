@@ -1,0 +1,37 @@
+﻿{
+    "created_at":  "2026-03-08T23:29:57",
+    "result_path":  "",
+    "updated_at":  "2026-03-08T23:29:57",
+    "analysis_schema_version":  "",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_232957_1936_demo_toggle_test_v3.mp4",
+    "task_id":  "task_20260308_232957_1936",
+    "failure_reason":  "",
+    "size":  3853396,
+    "runtime_snapshot":  {
+                             "config":  {
+                                            "pipeline":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\pipeline.config.json",
+                                            "rulesCatalog":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\rules.catalog.json"
+                                        },
+                             "tesseract":  {
+                                               "command":  "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+                                               "note":  "已检测到 tesseract，可切换到真实 OCR 入口",
+                                               "available":  true
+                                           },
+                             "ffmpeg":  {
+                                            "command":  "C:\\Users\\Mayn\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.0.1-full_build\\bin\\ffmpeg.exe",
+                                            "note":  "已检测到 ffmpeg，可切换到真实抽帧入口",
+                                            "available":  true
+                                        },
+                             "mode":  "real"
+                         },
+    "duration_sec":  72,
+    "log_path":  "",
+    "message":  "上传成功，已进入分析队列",
+    "analysis_artifact_path":  "",
+    "file_name":  "demo_toggle_test_v3.mp4",
+    "progress_percent":  0,
+    "status":  "queued",
+    "should_fail":  false,
+    "failure_logged":  false,
+    "progress_stage":  "queued"
+}

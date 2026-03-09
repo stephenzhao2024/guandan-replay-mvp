@@ -1,0 +1,17 @@
+﻿{
+    "file_name":  "task_20260308_170932_1955_task_20260308_170648_8556_task_20260308_165923_8352_微信视频2026-03-08_152935_629.mp4",
+    "updated_at":  "2026-03-08T17:17:23",
+    "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260308_171649_8584.log",
+    "created_at":  "2026-03-08T17:16:49",
+    "progress_stage":  "completed",
+    "size":  22855187,
+    "analysis_artifact_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\analysis\\task_20260308_171649_8584\\analysis_summary.json",
+    "message":  "分析完成",
+    "progress_percent":  100,
+    "duration_sec":  72,
+    "task_id":  "task_20260308_171649_8584",
+    "status":  "completed",
+    "result_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\results\\task_20260308_171649_8584.json",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_171649_8584_task_20260308_170932_1955_task_20260308_170648_8556_task_20260308_165923_8352_微信视频2026-03-08_152935_629.mp4",
+    "analysis_schema_version":  "v1"
+}

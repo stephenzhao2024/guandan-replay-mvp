@@ -1,0 +1,37 @@
+﻿{
+    "file_name":  "demo_toggle_test_v9.mp4",
+    "should_fail":  false,
+    "failure_logged":  false,
+    "log_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\logs\\task_20260308_235541_5644.log",
+    "created_at":  "2026-03-08T23:55:41",
+    "progress_stage":  "completed",
+    "progress_percent":  100,
+    "size":  3853396,
+    "analysis_artifact_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\analysis\\task_20260308_235541_5644\\analysis_summary.json",
+    "message":  "分析完成",
+    "uploaded_file_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\uploads\\task_20260308_235541_5644_demo_toggle_test_v9.mp4",
+    "duration_sec":  72,
+    "task_id":  "task_20260308_235541_5644",
+    "status":  "completed",
+    "result_path":  "D:\\codex\\guandan-replay-mvp\\backend\\data\\results\\task_20260308_235541_5644.json",
+    "failure_reason":  "",
+    "updated_at":  "2026-03-08T23:56:28",
+    "runtime_snapshot":  {
+                             "config":  {
+                                            "pipeline":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\pipeline.config.json",
+                                            "rulesCatalog":  "D:\\codex\\guandan-replay-mvp\\backend\\processors\\config\\rules.catalog.json"
+                                        },
+                             "ffmpeg":  {
+                                            "command":  "C:\\Users\\Mayn\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.0.1-full_build\\bin\\ffmpeg.exe",
+                                            "note":  "已检测到 ffmpeg，可切换到真实抽帧入口",
+                                            "available":  true
+                                        },
+                             "tesseract":  {
+                                               "command":  "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+                                               "note":  "已检测到 tesseract，可切换到真实 OCR 入口",
+                                               "available":  true
+                                           },
+                             "mode":  "real"
+                         },
+    "analysis_schema_version":  "v1"
+}

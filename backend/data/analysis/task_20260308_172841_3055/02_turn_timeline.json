@@ -1,0 +1,54 @@
+﻿{
+    "stage":  "identifying_turns",
+    "engine":  "tesseract",
+    "schema_version":  "v1",
+    "fallback_reason":  "本机未安装 tesseract，自动回退到模板 OCR",
+    "source_segments":  [
+                            "segment_01",
+                            "segment_02",
+                            "segment_03"
+                        ],
+    "processor":  "ocr-reader",
+    "task_id":  "task_20260308_172841_3055",
+    "generated_at":  "2026-03-08T17:29:00",
+    "mode":  "template",
+    "ocr_summary":  {
+                        "observations":  [
+                                             "当前使用模板 OCR 结果占位"
+                                         ],
+                        "confidence":  0.61,
+                        "recognized_regions":  [
+                                                   "top_round",
+                                                   "center_play",
+                                                   "bottom_hand"
+                                               ]
+                    },
+    "turn_timeline":  [
+                          {
+                              "phase":  "midgame",
+                              "turn_id":  "turn_001",
+                              "timestamp_sec":  134,
+                              "tag":  "teammate_priority",
+                              "seat":  "你方下家"
+                          },
+                          {
+                              "phase":  "midgame",
+                              "turn_id":  "turn_002",
+                              "timestamp_sec":  188,
+                              "tag":  "bomb_management",
+                              "seat":  "你方上手"
+                          },
+                          {
+                              "phase":  "endgame",
+                              "turn_id":  "turn_003",
+                              "timestamp_sec":  221,
+                              "tag":  "endgame_timing",
+                              "seat":  "残局轮次"
+                          }
+                      ],
+    "source_frames":  {
+
+                      },
+    "next_upgrade_hint":  "后续可替换为真实 OCR、座位识别和出牌区域解析",
+    "tesseract_available":  false
+}
