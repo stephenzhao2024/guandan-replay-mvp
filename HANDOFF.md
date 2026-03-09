@@ -212,3 +212,92 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
    - 研究逐手出牌识别
    - 研究牌谱重建
    - 研究规则树与最优动作比较
+
+## 10. 2026-03-09 REAL API validation log
+
+### Phase 1 - environment precheck
+
+- Branch confirmed: `chore/clean-generated-files`
+- Working tree confirmed clean: `git status --short` returned empty
+- Required scripts confirmed present:
+  - `start-server.bat`
+  - `serve.ps1`
+  - `backend/start-backend.bat`
+  - `backend/api-server.ps1`
+- Ports `3000` and `8080` are already in LISTENING state
+- Attempt to inspect owning process command lines was blocked by local permission limits, so ownership is not yet confirmed
+
+### Phase 1 status
+
+- Result: pass with note
+- Note: existing listeners on `3000/8080` may already be the project services, but this still needs to be verified through actual HTTP reachability checks
+
+### Phase 2 - service reachability
+
+- Frontend root `http://localhost:8080` returned HTTP 200
+- Backend `GET /api/v1/replay/demo-report` returned HTTP 200
+- Backend `GET /api/v1/replay/runtime` returned valid JSON
+- Runtime confirms current backend mode is `real`
+- Runtime confirms `ffmpeg` and `tesseract` are both available on this machine
+
+### Phase 2 status
+
+- Result: pass
+- Note: services are already reachable, so no restart was required before minimal pipeline validation
+
+### Phase 3 - REAL API minimal pipeline validation
+
+- Test upload source: `backend/data/uploads/task_20260308_185121_8997_demo_toggle_test.mp4`
+- Upload request succeeded via `POST /api/v1/replay/tasks`
+- New task id: `task_20260309_165706_7265`
+- Task polling reached `completed`
+- `GET /api/v1/replay/tasks/task_20260309_165706_7265/analysis` returned valid JSON
+- `GET /api/v1/replay/tasks/task_20260309_165706_7265/result` returned valid JSON
+- `GET /api/v1/replay/tasks/task_20260309_165706_7265/export-summary` returned valid JSON
+- `GET /api/v1/replay/tasks/task_20260309_165706_7265/log` returned valid JSON and shows real extract + real OCR stages completed
+- Runtime artifacts confirm:
+  - `extract_mode = real`
+  - `ocr_mode = real`
+  - `recognized_frames = 3`
+  - `evidence_mode = structured-heuristic`
+- Result payload includes 3 key errors and summary fields as expected
+
+### Phase 3 issue found
+
+- `GET /api/v1/replay/tasks/task_20260309_165706_7265/video` returned HTTP 404 with empty body
+- Task record and disk state both confirm uploaded video exists at:
+  - `D:\codex\guandan-replay-mvp\backend\data\uploads\task_20260309_165706_7265_demo_toggle_test.mp4`
+- Current likely cause:
+  - the running backend on port `3000` is older than the latest source and does not expose the new `/video` route yet, or
+  - the current listener was not restarted after commit `eb3a62a`
+- This is not a missing-upload-file issue
+
+### Phase 3 status
+
+- Result: partial pass
+- Note: core REAL pipeline is verified, but the newly added video route is not active on the currently running backend instance
+
+### Phase 4 - /video route restart verification
+
+- Old backend process confirmed before restart:
+  - PID: `11020`
+  - command: `powershell -ExecutionPolicy Bypass -File D:\codex\guandan-replay-mvp\backend\api-server.ps1`
+  - start time: `2026/03/09 14:36:09`
+- Latest `/video` route commit time for `backend/api-server.ps1`:
+  - `2026-03-09 16:26:08 +0800`
+- Conclusion before restart:
+  - the running backend instance on port `3000` was started before the `/video` route commit and was not the latest instance
+- Old backend process was force-stopped successfully
+- Backend was restarted from current branch code
+- New backend process confirmed after restart:
+  - PID: `8652`
+  - start time: `2026/03/09 17:06:30`
+- Re-validation result for existing task `task_20260309_165706_7265`:
+  - `GET /api/v1/replay/tasks/task_20260309_165706_7265/video` returned HTTP 200
+  - `Content-Type: video/mp4`
+  - `Content-Length: 22855187`
+
+### Phase 4 status
+
+- Result: pass
+- Final judgment: the previous `/video` 404 was caused by an old backend instance still running on port `3000`, not by the current branch source code
