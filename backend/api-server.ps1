@@ -101,20 +101,21 @@ $demoReport = Load-JsonFile $demoReportPath
 $pipelineConfig = Load-JsonFile $pipelineConfigPath
 $rulesCatalog = Load-JsonFile $rulesCatalogPath
 . $pipelineScriptPath
+$listener = [System.Net.HttpListener]::new()
+$prefix = "http://localhost:$Port/"
+$listener.Prefixes.Add($prefix)
+$listener.Start()
+
 $pipelineContext = @{
   analysisRoot = $analysisRoot
   resultRoot = $resultRoot
   logRoot = $logRoot
   framesRoot = $framesRoot
+  publicApiBaseUrl = $prefix.TrimEnd('/')
   demoReport = $demoReport
   processorConfig = $pipelineConfig
   rulesCatalog = $rulesCatalog
 }
-
-$listener = [System.Net.HttpListener]::new()
-$prefix = "http://localhost:$Port/"
-$listener.Prefixes.Add($prefix)
-$listener.Start()
 
 Write-Host "Replay API local server started at $prefix"
 Write-Host "Storage root: $dataRoot"
@@ -127,6 +128,7 @@ Write-Host "  GET  /api/v1/replay/tasks/{task_id}"
 Write-Host "  GET  /api/v1/replay/tasks/{task_id}/result"
 Write-Host "  GET  /api/v1/replay/tasks/{task_id}/analysis"
 Write-Host "  GET  /api/v1/replay/tasks/{task_id}/log"
+Write-Host "  GET  /api/v1/replay/tasks/{task_id}/video"
 Write-Host "  GET  /api/v1/replay/tasks/{task_id}/export-summary"
 Write-Host "  GET  /api/v1/replay/runtime"
 Write-Host "  GET  /api/v1/replay/demo-report"
@@ -171,6 +173,19 @@ function Write-FileResponse($response, $statusCode, $filePath, $contentType) {
   $response.ContentLength64 = $bytes.Length
   $response.OutputStream.Write($bytes, 0, $bytes.Length)
   $response.Close()
+}
+
+function Get-ContentTypeByPath($filePath) {
+  $extension = [IO.Path]::GetExtension($filePath).ToLowerInvariant()
+  switch ($extension) {
+    '.mp4' { return 'video/mp4' }
+    '.webm' { return 'video/webm' }
+    '.mov' { return 'video/quicktime' }
+    '.jpg' { return 'image/jpeg' }
+    '.jpeg' { return 'image/jpeg' }
+    '.png' { return 'image/png' }
+    default { return 'application/octet-stream' }
+  }
 }
 
 function Get-TaskPath($taskId) { Join-Path $taskRoot "$taskId.json" }
@@ -558,6 +573,21 @@ function Handle-Request($context) {
     $safeFrameName = [IO.Path]::GetFileNameWithoutExtension($frameId) + '.jpg'
     $framePath = Join-Path (Join-Path $framesRoot $taskId) $safeFrameName
     Write-FileResponse $response 200 $framePath 'image/jpeg'
+    return
+  }
+
+  if ($method -eq 'GET' -and $path -match '^/api/v1/replay/tasks/([^/]+)/video$') {
+    $taskId = $Matches[1]
+    $task = Get-TaskRecord $taskId
+    if ($null -eq $task) {
+      Write-Json $response 404 @{ message = '任务不存在'; task_id = $taskId }
+      return
+    }
+    if ([string]::IsNullOrWhiteSpace($task.uploaded_file_path) -or -not (Test-Path $task.uploaded_file_path -PathType Leaf)) {
+      Write-Json $response 404 @{ message = '上传视频不存在'; task_id = $taskId }
+      return
+    }
+    Write-FileResponse $response 200 $task.uploaded_file_path (Get-ContentTypeByPath $task.uploaded_file_path)
     return
   }
 
